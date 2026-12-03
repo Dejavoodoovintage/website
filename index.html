@@ -560,7 +560,10 @@ function renderRows(){
   more.hidden = list.length <= shown;
   more.textContent = `Show more (${Math.min(PAGE, list.length-shown)} of ${(list.length-shown).toLocaleString()} remaining)`;
 }
+/* visitor counter (GoatCounter): quietly does nothing if it is blocked */
+function gcEvent(path, title){ try{ if (window.goatcounter && goatcounter.count) goatcounter.count({path, title, event:true}); }catch(e){} }
 function choose(k, scroll){
+  gcEvent("category-"+k, "Opened category: "+k);
   current = k; shown = PAGE; try{localStorage.setItem("dv-cat",k)}catch(e){}
   renderChips(); renderRows();
   if (scroll) setTimeout(()=>document.getElementById("collection").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto":"smooth"}), 650);
@@ -578,7 +581,7 @@ renderChips(); renderRows();
 /* a link like dejavoodoovintage.com/#MS052 opens straight to that piece (handy for Instagram and texts) */
 function openFromHash(){
   const m = location.hash.match(/^#([a-z]{2}\d{3})$/i); if (!m) return;
-  const code = m[1].toUpperCase(); if (!PIECES.some(p=>p.code===code)) return;
+  const code = m[1].toUpperCase(); if (!PIECES.some(p=>p.code===code)) return; gcEvent("link-"+code, "Opened piece link: #"+code);
   current = "all"; shown = PAGE; q.value = code; typeSel.value = "All types";
   renderChips(); renderRows();
   setTimeout(()=>document.getElementById("collection").scrollIntoView(), 50);
@@ -638,7 +641,7 @@ document.addEventListener("click", e=>{
   const cp = e.target.closest("[data-copy]");
   if (cp){ copyText(cp, cp.dataset.copy); return; }
   const b = e.target.closest("[data-buy]"); if(!b) return;
-  const p = BYID[b.dataset.buy]; current_piece = p;
+  const p = BYID[b.dataset.buy]; current_piece = p; gcEvent("reserve-"+p.code, "Clicked Reserve: #"+p.code+" "+p.title);
   document.getElementById("oPhoto").innerHTML = imgTag(p, p.title);
   const oi = document.querySelector("#oPhoto img[data-pid]"); if (oi) fillThumb(oi);
   document.getElementById("oCode").textContent = "Item #" + p.code;
@@ -927,4 +930,5 @@ order.addEventListener("click", e=>{ if(e.target===order) order.close(); });
 
 </script>
 
+<script data-goatcounter="https://dejavoodoo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
