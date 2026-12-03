@@ -268,7 +268,7 @@ img[data-pid]:not([src]){visibility:hidden}
   <section class="policies" id="policies">
     <div><h4>Measured honestly</h4><p>Every piece is weighed and measured, with markings noted and any flaws photographed and described.</p></div>
     <div><h4>Only happy customers</h4><p>If you aren't happy with a piece, return it within two weeks of receiving it for a full refund, minus shipping.</p></div>
-    <div><h4>Shipping</h4><p>Within the United States only, by USPS with tracking. One charge covers shipping and full insurance, plus a signature on delivery for pieces over $200. You'll see the exact amount when you reserve.</p></div>
+    <div><h4>Shipping</h4><p>Within the United States only, by USPS with tracking. One charge covers shipping and full insurance, plus a signature on delivery for pieces $300 and up. You'll see the exact amount when you reserve.</p></div>
     <div id="contact"><h4>How to buy</h4><p id="contactText"></p></div>
     <p class="more-pol"><a href="/policies/">Read all our policies &rarr;</a></p>
   </section>
@@ -390,11 +390,15 @@ const SHOP = {
   hold: [],           // item numbers reserved and waiting on payment, e.g. ["NV014","MX003"]
   sold: ["VS002", "NA006", "VS004", "NV338", "MS203", "MX065", "SD006", "GD013", "NV186", "SD008", "MS175", "NV340", "NV018", "NV332", "ZN050", "NV052", "CJ045", "MS034", "NV323", "NA030", "SD004", "NA033", "NV241", "NV303", "MS053", "MS177", "NV196", "NV005", "MX140", "WS028", "VC034", "NV200"],           // item numbers sold anywhere (here, eBay or Etsy), e.g. ["ZN007"]
   removed: ["130774274241", "147260780207", "147174487863", "145885247567", "134148599378", "133522351934", "145637614175", "143880544594", "144323865501", "140619158547", "140769435319", "130712494034", "142735728181", "142484942130", "142176705370", "130641922607", "140856466746"], // CJ005, CJ009, CJ033, BK089, BK096, CJ043, CJ091, BK024, double photos to reshoot: CJ129, MX012, MX013, BK037, NV057, MX044, MX009, MS136 // eBay item numbers taken off the site entirely (other pieces keep their item numbers)
-  // shipping by price, signature confirmation included from $200 (USPS signature $5.15, Priority small box $13.66, Oct 2026)
-  shipping: [ {upTo: 200,    cost: 6.75,  note: "USPS, tracked, fully insured"},
-              {upTo: 500,    cost: 12.95, note: "USPS, tracked, fully insured, signature on delivery"},
-              {upTo: Infinity, cost: 18.95, note: "Priority Mail, fully insured, signature on delivery"} ],
-  insurePer100: 0.50, // Shipsurance: 50 cents for every $100 of value (any part of $100 counts as a full $100)
+  // shipping by price, matching the eBay rates (Dec 2026); each charge already includes Shipsurance insurance
+  // signature on delivery from $300 up, Priority Mail from $500 up
+  shipping: [ {upTo: 299.99,   cost: 7,  note: "USPS, tracked, fully insured"},
+              {upTo: 499.99,   cost: 14, note: "USPS, tracked, fully insured, signature on delivery"},
+              {upTo: 699.99,   cost: 16, note: "Priority Mail, fully insured, signature on delivery"},
+              {upTo: 899.99,   cost: 17, note: "Priority Mail, fully insured, signature on delivery"},
+              {upTo: 999.99,   cost: 18, note: "Priority Mail, fully insured, signature on delivery"},
+              {upTo: Infinity, cost: 24, note: "Priority Mail, fully insured, signature on delivery"} ],
+  insurePer100: 0, // insurance is already built into the shipping charges above
 };
 /* ---------- Inventory: every active listing, sorted into the seven cases ---------- */
 /* photos travel with the site, bundled a few pieces per file and fetched only when needed */
