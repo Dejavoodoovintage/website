@@ -458,6 +458,7 @@ const PHOTOS = {"137982401793": [["GPsAAeSw8KRrEKWK", "D8kAAeSwSkhrEKWU", "DoAAA
 const NAMES = {all:"All Pieces", navajo:"Navajo Silver", mexican:"Mexican & Vintage Sterling", hopizuni:"Hopi and Zuni", native:"Other Native American", modern:"Modernist and Scandinavian Silver", costume:"Costume & Bakelite", vanity:"Purses, Compacts & Boxes", victorian:"Victorian & Antique"};
 const GEMS = {all:"g-aqua", navajo:"g-aqua", mexican:"g-amethyst", hopizuni:"g-peach", native:"g-pearl", modern:"g-emerald", costume:"g-citrine", vanity:"g-sapphire", victorian:"g-garnet"};
 const ORDER = ["all","navajo","hopizuni","native","mexican","modern","costume","victorian","vanity"];
+const LEAD = {hopizuni:"141819196668"}; // piece shown first on a page (eBay item number): ZN009 sun god buckle
 const PREFIX = {navajo:"NV", mexican:"MX", zuni:"ZN", hopi:"HP", santo:"SD", native:"NA", modern:"MS", victorian:"VC", world:"WS", gold:"GD", costume:"CJ", bakelite:"BK", vanity:"PC", sterling:"VS"}, seen = {};
 const PIECES = CATALOG.map(([id,title,price,cat,type,cond,size])=>{
   const r = RICH[id] || {};
@@ -536,6 +537,7 @@ function filtered(cat = current){
   else list.sort((a,b)=> b.id.localeCompare(a.id));
   const GROUPS = {mexican:["mexican","sterling"], hopizuni:["zuni","hopi"], victorian:["victorian","mosaic","world","gold"], costume:["signed","figures","costume","brass","bakelite"], modern:["modern","brass"], native:["box","jewelry","basket","clothing","spoon","carving"]};
   if (GROUPS[cat]){ const g = p=> { const n = GROUPS[cat].indexOf(MOSAIC.has(p.id) ? "mosaic" : VICTORIAN_MOVED.has(p.id) ? "victorian" : STERLING_MOVED.has(p.id) ? "sterling" : MODERN_MOVED.has(p.id) ? "modern" : HOPI_MOVED.has(p.id) ? "hopi" : ZUNI_MOVED.has(p.id) ? "zuni" : subGroup(p)); return (n<0 ? 99 : n)*100 + (cat==="costume" && subGroup(p)==="signed" && !MOSAIC.has(p.id) && !VICTORIAN_MOVED.has(p.id) && !STERLING_MOVED.has(p.id) ? makerOf(p.title) : 0); }; const pr = (x,y)=> cat==="costume" && s==="new" && subGroup(x)==="signed" && subGroup(y)==="signed" ? y.price-x.price : 0; list = list.map((p,i)=>[p,i]).sort((x,y)=> g(x[0])-g(y[0]) || pr(x[0],y[0]) || x[1]-y[1]).map(x=>x[0]); }
+  if (s==="new" && LEAD[cat]){ const k = list.findIndex(p=>p.id===LEAD[cat]); if (k>0) list.unshift(list.splice(k,1)[0]); }
   return list;
 }
 function row(p){
